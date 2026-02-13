@@ -1,50 +1,50 @@
-## 1. Project Structure Setup
+## 1. 项目结构设置
 
-- [ ] 1.1 Create scenes/ directory if not exists
-- [ ] 1.2 Create scripts/ directory if not exists
+- [ ] 1.1 如果不存在则创建 scenes/ 目录
+- [ ] 1.2 如果不存在则创建 scripts/ 目录
 
-## 2. Camera Orbit Script
+## 2. 相机轨道脚本
 
-- [ ] 2.1 Create scripts/camera_orbit.gd with class_name CameraOrbit
-- [ ] 2.2 Add exported variables: rotation_speed (float, default 0.5), orbit_radius (float, default 10.0), orbit_height (float, default 10.0)
-- [ ] 2.3 Add target_node export (Node3D) for orbit center
-- [ ] 2.4 Implement _ready() to initialize camera position based on radius and height
-- [ ] 2.5 Implement _process(delta) to update rotation angle and recalculate position
-- [ ] 2.6 Implement position calculation using trigonometry: x = sin(angle) * radius, z = cos(angle) * radius, y = height
-- [ ] 2.7 Add look_at() call to orient camera toward target each frame
+- [ ] 2.1 创建 scripts/camera_orbit.gd，包含 class_name CameraOrbit
+- [ ] 2.2 添加导出变量：rotation_speed（浮点数，默认 0.5）、orbit_radius（浮点数，默认 10.0）、orbit_height（浮点数，默认 10.0）
+- [ ] 2.3 添加 target_node 导出（Node3D）作为轨道中心
+- [ ] 2.4 实现 _ready() 以根据半径和高度初始化相机位置
+- [ ] 2.5 实现 _process(delta) 以更新旋转角度并重新计算位置
+- [ ] 2.6 使用三角函数实现位置计算：x = sin(angle) * radius, z = cos(angle) * radius, y = height
+- [ ] 2.7 添加 look_at() 调用以每帧将相机朝向目标
 
-## 3. Test Scene Creation
+## 3. 测试场景创建
 
-- [ ] 3.1 Create scenes/camera_test.tscn with Node3D root named "CameraTest"
-- [ ] 3.2 Add MeshInstance3D child named "ReferenceCube" at (0, 0, 0)
-- [ ] 3.3 Configure ReferenceCube with BoxMesh (size 1x1x1) and default material
-- [ ] 3.4 Add Node3D child named "OrbitController" at (0, 0, 0)
-- [ ] 3.5 Add Camera3D as child of OrbitController named "Camera"
-- [ ] 3.6 Attach scripts/camera_orbit.gd to OrbitController
-- [ ] 3.7 Set Camera projection to PROJECTION_ORTHOGONAL
-- [ ] 3.8 Set Camera orthographic size to 2.5
-- [ ] 3.9 Set Camera near clipping to 0.1 and far to 1000
-- [ ] 3.10 Configure OrbitController target_node to point to ReferenceCube
-- [ ] 3.11 Set initial orbit parameters: radius=10, height=10 (45-degree angle)
+- [ ] 3.1 创建 scenes/camera_test.tscn，根节点为 Node3D，命名为 "CameraTest"
+- [ ] 3.2 添加 MeshInstance3D 子节点，命名为 "ReferenceCube"，位于 (0, 0, 0)
+- [ ] 3.3 配置 ReferenceCube 使用 BoxMesh（尺寸 1x1x1）和默认材质
+- [ ] 3.4 添加 Node3D 子节点，命名为 "OrbitController"，位于 (0, 0, 0)
+- [ ] 3.5 在 OrbitController 下添加 Camera3D 子节点，命名为 "Camera"
+- [ ] 3.6 将 scripts/camera_orbit.gd 附加到 OrbitController
+- [ ] 3.7 设置 Camera 投影为 PROJECTION_ORTHOGONAL
+- [ ] 3.8 设置 Camera 正交尺寸为 2.5
+- [ ] 3.9 设置 Camera 近裁剪为 0.1，远裁剪为 1000
+- [ ] 3.10 配置 OrbitController 的 target_node 指向 ReferenceCube
+- [ ] 3.11 设置初始轨道参数：radius=10, height=10（45 度角）
 
-## 4. Lighting and Environment
+## 4. 照明和环境
 
-- [ ] 4.1 Add DirectionalLight3D to scene with appropriate rotation for visibility
-- [ ] 4.2 Configure DirectionalLight3D energy and color for good visibility
-- [ ] 4.3 Add WorldEnvironment if needed for background color
+- [ ] 4.1 添加 DirectionalLight3D 到场景，旋转适当以确保可见性
+- [ ] 4.2 配置 DirectionalLight3D 的能量和颜色以获得良好的可见性
+- [ ] 4.3 如有需要添加 WorldEnvironment 用于背景颜色
 
-## 5. Testing and Validation
+## 5. 测试和验证
 
-- [ ] 5.1 Open scene in Godot and verify no errors on load
-- [ ] 5.2 Run scene and verify cube is visible and centered
-- [ ] 5.3 Verify camera is rotating smoothly around the cube
-- [ ] 5.4 Verify camera maintains 45-degree angle (height ≈ radius)
-- [ ] 5.5 Test rotation_speed adjustment in editor (change value, verify speed changes)
-- [ ] 5.6 Test orbit_radius adjustment in editor
-- [ ] 5.7 Verify orthographic projection is working (no perspective distortion)
-- [ ] 5.8 Confirm scene does not affect main.tscn (no shared resources modified)
+- [ ] 5.1 在 Godot 中打开场景，验证加载无错误
+- [ ] 5.2 运行场景，验证立方体可见且居中
+- [ ] 5.3 验证相机平滑地围绕立方体旋转
+- [ ] 5.4 验证相机保持 45 度角（高度 ≈ 半径）
+- [ ] 5.5 在编辑器中测试 rotation_speed 调整（更改值，验证速度变化）
+- [ ] 5.6 在编辑器中测试 orbit_radius 调整
+- [ ] 5.7 验证正交投影正常工作（无透视畸变）
+- [ ] 5.8 确认场景不影响 main.tscn（未修改共享资源）
 
-## 6. Documentation
+## 6. 文档
 
-- [ ] 6.1 Add script header comment explaining CameraOrbit usage
-- [ ] 6.2 Document exported variables with comments
+- [ ] 6.1 添加脚本头部注释，说明 CameraOrbit 的用法
+- [ ] 6.2 为导出变量添加注释说明

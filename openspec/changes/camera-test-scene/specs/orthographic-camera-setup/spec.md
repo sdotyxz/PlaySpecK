@@ -1,38 +1,38 @@
-## ADDED Requirements
+## 新增需求
 
-### Requirement: Camera uses orthographic projection
-The camera SHALL be configured with orthographic projection mode.
+### 需求：相机使用正交投影
+相机应配置为正交投影模式。
 
-#### Scenario: Orthographic projection enabled
-- **WHEN** the scene is loaded
-- **THEN** the Camera3D SHALL have projection set to PROJECTION_ORTHOGONAL
+#### 场景：正交投影已启用
+- **当** 场景被加载时
+- **那么** Camera3D 的投影应设置为 PROJECTION_ORTHOGONAL
 
-### Requirement: Camera has appropriate orthographic size
-The camera SHALL have an orthographic size that frames the reference cube properly.
+### 需求：相机具有适当的正交尺寸
+相机应具有能正确框住参考立方体的正交尺寸。
 
-#### Scenario: Cube is fully visible
-- **WHEN** the scene is viewed from any angle
-- **THEN** the reference cube SHALL be fully visible within the camera frustum
+#### 场景：立方体完全可见
+- **当** 从任意角度查看场景时
+- **那么** 参考立方体应完全在相机视锥体内可见
 
-### Requirement: Camera initial position is 45 degrees
-The camera SHALL be positioned at a 45-degree angle from horizontal as its initial state.
+### 需求：相机初始位置为 45 度
+相机应以其初始状态位于水平面上方 45 度角的位置。
 
-#### Scenario: Initial 45-degree angle
-- **WHEN** the scene starts
-- **THEN** the camera height and radius SHALL create a 45-degree elevation angle (height ≈ radius)
+#### 场景：初始 45 度角
+- **当** 场景开始时
+- **那么** 相机高度和半径应形成 45 度仰角（高度 ≈ 半径）
 
-### Requirement: Camera has proper clipping planes
-The camera SHALL have near and far clipping planes configured for the test scene scale.
+### 需求：相机具有适当的裁剪平面
+相机应为测试场景的比例配置近裁剪平面和远裁剪平面。
 
-#### Scenario: Clipping planes configured
-- **WHEN** the scene is loaded
-- **THEN** the near clipping plane SHALL be 0.1 units
-- **AND** the far clipping plane SHALL be 1000 units
+#### 场景：裁剪平面已配置
+- **当** 场景被加载时
+- **那么** 近裁剪平面应为 0.1 单位
+- **且** 远裁剪平面应为 1000 单位
 
-### Requirement: Camera node hierarchy is organized
-The camera SHALL be properly organized in the scene tree with a clear parent-child relationship.
+### 需求：相机节点层级结构有序
+相机应在场景树中具有清晰的父子关系，组织得当。
 
-#### Scenario: Camera hierarchy
-- **WHEN** the scene tree is examined
-- **THEN** the Camera3D SHALL be a child of an orbit controller node
-- **AND** the Camera3D SHALL have the orbit script attached
+#### 场景：相机层级结构
+- **当** 检查场景树时
+- **那么** Camera3D 应是轨道控制器节点的子节点
+- **且** Camera3D 应附加轨道脚本

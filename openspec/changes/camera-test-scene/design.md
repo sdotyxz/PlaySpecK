@@ -1,88 +1,88 @@
-## Context
+## 上下文
 
-This change establishes a foundational 3D camera testing environment for the PlaySpecK Godot project. The project needs a reliable way to test orthographic camera systems with orbit controls before implementing more complex camera features. This test scene will serve as a visual validation tool and reusable template for future camera development.
+本变更为 PlaySpecK Godot 项目建立一个基础的 3D 相机测试环境。项目需要一个可靠的方式来测试正交投影相机系统和轨道控制功能，为后续更复杂的相机功能开发做准备。此测试场景将作为视觉验证工具和未来相机开发的可复用模板。
 
-Current state:
-- PlaySpecK is a Godot 4.x project
-- No existing camera test infrastructure
-- Need to validate orthographic projection with specific 45-degree angle setup
+当前状态：
+- PlaySpecK 是一个 Godot 4.x 项目
+- 尚无现有的相机测试基础设施
+- 需要验证具有特定 45 度角度设置的正交投影
 
-Constraints:
-- Must use Godot 4.x built-in nodes and features
-- Should be self-contained (no external dependencies)
-- Must not affect existing main.tscn scene
+约束条件：
+- 必须使用 Godot 4.x 内置节点和功能
+- 应该是独立的（无外部依赖）
+- 不得影响现有的 main.tscn 场景
 
-## Goals / Non-Goals
+## 目标 / 非目标
 
-**Goals:**
-- Create a standalone 3D test scene with visual reference (cube)
-- Implement orthographic camera with 45-degree initial angle
-- Build reusable camera orbit system around a target
-- Provide adjustable rotation speed parameter
-- Ensure proper lighting for visibility
+**目标：**
+- 创建一个独立的 3D 测试场景，带有视觉参考（立方体）
+- 实现初始角度为 45 度的正交相机
+- 构建围绕目标的可复用相机轨道系统
+- 提供可调的旋转速度参数
+- 确保适当的照明以保证可见性
 
-**Non-Goals:**
-- Complex camera behaviors (zoom, pan, manual control)
-- Integration with main game scene
-- Physics-based camera movement
-- Multi-camera setups
-- Save/load camera state
+**非目标：**
+- 复杂的相机行为（缩放、平移、手动控制）
+- 与主游戏场景集成
+- 基于物理的相机移动
+- 多相机设置
+- 保存/加载相机状态
 
-## Decisions
+## 决策
 
-**1. Camera Node: Camera3D vs Camera3D + RemoteTransform3D**
-- **Decision**: Use Camera3D directly attached to a Node3D parent for orbit
-- **Rationale**: Simpler hierarchy, direct control via script. RemoteTransform adds unnecessary complexity for a test scene.
-- **Alternative considered**: SpringArm3D - rejected as overkill for simple orbit rotation without collision detection needs.
+**1. 相机节点：Camera3D vs Camera3D + RemoteTransform3D**
+- **决策**：使用直接附加到 Node3D 父节点的 Camera3D 进行轨道运动
+- **理由**：层级更简单，通过脚本直接控制。RemoteTransform 为测试场景增加了不必要的复杂性。
+- **考虑的替代方案**：SpringArm3D - 因对于不需要碰撞检测的简单轨道旋转来说过于复杂而被拒绝
 
-**2. Orbit Implementation: Script-based vs Built-in FollowCamera**
-- **Decision**: Custom GDScript implementation using _process(delta)
-- **Rationale**: Full control over orbit parameters, educational value, no external dependencies
-- **Alternative considered**: Godot 4 Camera3D built-ins - insufficient for custom orbit behavior
+**2. 轨道实现：基于脚本 vs 内置 FollowCamera**
+- **决策**：使用 _process(delta) 的自定义 GDScript 实现
+- **理由**：完全控制轨道参数，具有教育价值，无外部依赖
+- **考虑的替代方案**：Godot 4 Camera3D 内置功能 - 对于自定义轨道行为不足
 
-**3. Rotation Axis: Y-axis horizontal only vs full 3D orbit**
-- **Decision**: Horizontal Y-axis rotation only
-- **Rationale**: Matches proposal requirements, keeps implementation focused. Can extend later if needed.
-- **Alternative considered**: Full spherical orbit with pitch - rejected to maintain simplicity
+**3. 旋转轴：仅 Y 轴水平 vs 完整 3D 轨道**
+- **决策**：仅水平 Y 轴旋转
+- **理由**：符合提案要求，保持实现专注。如有需要可后续扩展。
+- **考虑的替代方案**：带俯仰的完整球面轨道 - 为保持简洁而被拒绝
 
-**4. Target Reference: MeshInstance3D cube vs Marker3D**
-- **Decision**: Use visible MeshInstance3D with BoxMesh
-- **Rationale**: Provides immediate visual feedback, serves as both target and reference point
-- **Alternative considered**: Invisible Marker3D - rejected as provides no visual reference
+**4. 目标参考：MeshInstance3D 立方体 vs Marker3D**
+- **决策**：使用可见的 MeshInstance3D 和 BoxMesh
+- **理由**：提供即时的视觉反馈，同时作为目标和参考点
+- **考虑的替代方案**：不可见的 Marker3D - 因不提供视觉参考而被拒绝
 
-**5. Camera Positioning: Mathematical orbit vs Scene tree positioning**
-- **Decision**: Calculate position in script using trigonometry (radius + angle)
-- **Rationale**: Precise control, easy to adjust distance and angle programmatically
-- **Implementation**: position = target + Vector3(sin(angle) * radius, height, cos(angle) * radius)
+**5. 相机定位：数学轨道 vs 场景树定位**
+- **决策**：使用三角函数在脚本中计算位置（半径 + 角度）
+- **理由**：精确控制，易于以编程方式调整距离和角度
+- **实现**：position = target + Vector3(sin(angle) * radius, height, cos(angle) * radius)
 
-## Risks / Trade-offs
+## 风险 / 权衡
 
-**[Risk] Camera orbit might feel unnatural at certain speeds**
-→ **Mitigation**: Expose rotation_speed as exported variable, default to comfortable 0.5 rad/s, allow runtime adjustment in editor
+**[风险] 某些速度下相机轨道可能感觉不自然**
+→ **缓解**：将 rotation_speed 作为导出变量暴露，默认设置为舒适的 0.5 弧度/秒，允许在编辑器中实时调整
 
-**[Risk] Orthographic size might not frame cube properly at all angles**
-→ **Mitigation**: Set orthographic size based on cube size + margin (size = 2.5 for 1-unit cube), test at all rotation points
+**[风险] 正交尺寸可能无法在所有角度正确框住立方体**
+→ **缓解**：根据立方体尺寸 + 边距设置正交尺寸（1 单位立方体使用尺寸 2.5），在所有旋转点进行测试
 
-**[Risk] Scene might be accidentally modified and break tests**
-→ **Mitigation**: Document expected scene structure, keep script self-contained with clear setup instructions
+**[风险] 场景可能被意外修改并破坏测试**
+→ **缓解**：记录预期的场景结构，保持脚本独立并带有清晰的设置说明
 
-**[Trade-off] Simple implementation vs Feature richness**
-- Accepting limited features (no zoom, no manual control) for clarity and maintainability
+**[权衡] 简单实现 vs 功能丰富**
+- 为清晰性和可维护性接受有限的功能（无缩放、无手动控制）
 
-## Migration Plan
+## 迁移计划
 
-**Deployment:**
-1. Create scenes/camera_test.tscn (new file - no conflicts)
-2. Create scripts/camera_orbit.gd (new file - no conflicts)
-3. Configure scene: add DirectionalLight3D, WorldEnvironment if needed
-4. Test: Open scene, verify cube visible, camera rotates smoothly
-5. Validate: Check orthographic projection settings, confirm 45-degree angle
+**部署：**
+1. 创建 scenes/camera_test.tscn（新文件 - 无冲突）
+2. 创建 scripts/camera_orbit.gd（新文件 - 无冲突）
+3. 配置场景：添加 DirectionalLight3D，如有需要添加 WorldEnvironment
+4. 测试：打开场景，验证立方体可见，相机平滑旋转
+5. 验证：检查正交投影设置，确认 45 度角度
 
-**Rollback:**
-- Delete scenes/camera_test.tscn
-- Delete scripts/camera_orbit.gd
-- No impact on existing scenes or configurations
+**回滚：**
+- 删除 scenes/camera_test.tscn
+- 删除 scripts/camera_orbit.gd
+- 对现有场景或配置无影响
 
-## Open Questions
+## 待解决问题
 
-None - requirements are clear from proposal.
+无 - 需求已在提案中明确。

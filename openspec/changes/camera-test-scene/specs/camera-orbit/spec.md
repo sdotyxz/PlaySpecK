@@ -1,41 +1,41 @@
-## ADDED Requirements
+## 新增需求
 
-### Requirement: Camera rotates around target horizontally
-The camera SHALL continuously rotate around a target point on the horizontal plane (Y-axis rotation).
+### 需求：相机围绕目标水平旋转
+相机应持续在水平面上围绕目标点旋转（Y轴旋转）。
 
-#### Scenario: Continuous orbit rotation
-- **WHEN** the scene is running
-- **THEN** the camera SHALL rotate around the target at the configured rotation speed
+#### 场景：持续轨道旋转
+- **当** 场景正在运行时
+- **那么** 相机应按配置的旋转速度围绕目标旋转
 
-#### Scenario: Configurable rotation speed
-- **WHEN** the rotation_speed parameter is set to 1.0
-- **THEN** the camera SHALL complete one full orbit in approximately 6.28 seconds
+#### 场景：可配置的旋转速度
+- **当** rotation_speed 参数设置为 1.0
+- **那么** 相机应在约 6.28 秒内完成一整圈旋转
 
-### Requirement: Camera maintains constant distance from target
-The camera SHALL maintain a fixed radius distance from the target point during rotation.
+### 需求：相机与目标保持固定距离
+相机在旋转过程中应与目标点保持固定的半径距离。
 
-#### Scenario: Fixed orbit radius
-- **WHEN** the camera is orbiting
-- **THEN** the distance between camera and target SHALL remain constant at the configured radius
+#### 场景：固定轨道半径
+- **当** 相机正在轨道运行时
+- **那么** 相机与目标之间的距离应保持为配置的半径值不变
 
-### Requirement: Camera always faces the target
-The camera SHALL continuously orient itself to look at the target point.
+### 需求：相机始终面向目标
+相机应持续调整方向以看向目标点。
 
-#### Scenario: Camera looks at target
-- **WHEN** the camera is at any position in its orbit
-- **THEN** the camera SHALL be oriented to look at the target point
+#### 场景：相机看向目标
+- **当** 相机处于轨道上的任意位置时
+- **那么** 相机应调整为看向目标点的方向
 
-### Requirement: Orbit parameters are configurable
-The camera orbit system SHALL expose configurable parameters via exported variables.
+### 需求：轨道参数可配置
+相机轨道系统应通过导出变量暴露可配置的参数。
 
-#### Scenario: Adjust rotation speed in editor
-- **WHEN** a developer adjusts the rotation_speed in the Godot editor
-- **THEN** the orbit speed SHALL update immediately without restarting
+#### 场景：在编辑器中调整旋转速度
+- **当** 开发者在 Godot 编辑器中调整 rotation_speed
+- **那么** 轨道速度应立即更新，无需重启
 
-#### Scenario: Adjust orbit radius in editor
-- **WHEN** a developer adjusts the orbit_radius in the Godot editor
-- **THEN** the camera distance SHALL update immediately
+#### 场景：在编辑器中调整轨道半径
+- **当** 开发者在 Godot 编辑器中调整 orbit_radius
+- **那么** 相机距离应立即更新
 
-#### Scenario: Adjust orbit height in editor
-- **WHEN** a developer adjusts the orbit_height in the Godot editor
-- **THEN** the camera vertical position SHALL update immediately
+#### 场景：在编辑器中调整轨道高度
+- **当** 开发者在 Godot 编辑器中调整 orbit_height
+- **那么** 相机的垂直位置应立即更新

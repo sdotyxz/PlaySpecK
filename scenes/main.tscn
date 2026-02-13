@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4w8r518wjfj7"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_kl3fi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_h2y0q"]
+font_size = 48
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_kl3fi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -33.0
+offset_right = 128.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PlaySpecK"
+label_settings = SubResource("LabelSettings_h2y0q")
+horizontal_alignment = 1
+vertical_alignment = 1
